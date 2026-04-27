@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Almanac"/>
+<meta name="theme-color" content="#0a0606"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>The Almanac — Christian's Seasonal Health Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  /* ============ THEME ENGINE ============ */
+  :root {
+    --bg-deep: #0a0606;
+    --bg-soft: #14090a;
+    --surface: #1a0d0e;
+    --border: #3a2a2a;
+    --text: #e8dcc4;
+    --text-dim: #9c8e76;
+    --accent: #c41e1e;
+    --accent-bright: #ff2a2a;
+    --accent-soft: #8b0a0a;
+    --highlight: #c9a961;
+    --display-font: 'Cinzel Decorative', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --mono-font: 'JetBrains Mono', monospace;
+    --season-glyph: '☾';
+  }
+  /* SPRING */
+  body[data-theme="spring"] {
+    --bg-deep: #f4f0e8; --bg-soft: #ffffff; --surface: #fdfaf3;
+    --border: #e8d8d0; --text: #3a2e3a; --text-dim: #8a7080;
+    --accent: #d96b8a; --accent-bright: #ff8aa8; --accent-soft: #b85575;
+    --highlight: #7ba05b;
+    --display-font: 'Playfair Display', serif;
+    --body-font: 'Fraunces', serif;
+    --season-glyph: '✿';
+  }
+  /* SUMMER */
+  body[data-theme="summer"] {
+    --bg-deep: #fef9e7; --bg-soft: #fffdf2; --surface: #fffbe8;
+    --border: #f0d890; --text: #2d1810; --text-dim: #8a6a40;
+    --accent: #e85d2f; --accent-bright: #ff7a3d; --accent-soft: #b8431f;
+    --highlight: #1a8fb8;
+    --display-font: 'Playfair Display', serif;
+    --body-font: 'Fraunces', serif;
+    --season-glyph: '☀';
+  }
+  /* AUTUMN */
+  body[data-theme="autumn"] {
+    --bg-deep: #1a0e08; --bg-soft: #2a160c; --surface: #3a1f10;
+    --border: #5a3520; --text: #f5e6c8; --text-dim: #c4a070;
+    --accent: #d97028; --accent-bright: #ff8838; --accent-soft: #a0501a;
+    --highlight: #d4a017;
+    --display-font: 'Fraunces', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '🍂';
+  }
+  /* WINTER */
+  body[data-theme="winter"] {
+    --bg-deep: #0a1420; --bg-soft: #122035; --surface: #1a2a40;
+    --border: #2a4060; --text: #e8f0fa; --text-dim: #8aa0c0;
+    --accent: #6db3e8; --accent-bright: #a8d4f0; --accent-soft: #4a8bc0;
+    --highlight: #d4b8e8;
+    --display-font: 'Playfair Display', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '❄';
+  }
+  /* HALLOWEEN */
+  body[data-theme="halloween"] {
+    --bg-deep: #0a0606; --bg-soft: #14090a; --surface: #1a0d0e;
+    --border: #3a2a2a; --text: #e8dcc4; --text-dim: #9c8e76;
+    --accent: #c41e1e; --accent-bright: #ff2a2a; --accent-soft: #8b0a0a;
+    --highlight: #c9a961;
+    --display-font: 'Cinzel Decorative', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '☾';
+  }
+  /* CHRISTMAS */
+  body[data-theme="christmas"] {
+    --bg-deep: #08130c; --bg-soft: #0e2014; --surface: #143020;
+    --border: #2a5040; --text: #f4e8d4; --text-dim: #c0a888;
+    --accent: #c8242c; --accent-bright: #ff3a44; --accent-soft: #8a1820;
+    --highlight: #d4a84c;
+    --display-font: 'Cinzel Decorative', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '❅';
+  }
+  /* VALENTINES */
+  body[data-theme="valentines"] {
+    --bg-deep: #1a0a14; --bg-soft: #2a1020; --surface: #3a1830;
+    --border: #5a2840; --text: #f8e0e8; --text-dim: #c890a8;
+    --accent: #e84878; --accent-bright: #ff70a0; --accent-soft: #b03058;
+    --highlight: #f4d4a4;
+    --display-font: 'Playfair Display', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '♥';
+  }
+  /* INDEPENDENCE */
+  body[data-theme="independence"] {
+    --bg-deep: #0a1428; --bg-soft: #14203a; --surface: #1a2a48;
+    --border: #2a4070; --text: #f8f4e8; --text-dim: #a0b0d0;
+    --accent: #c8242c; --accent-bright: #ff3a44; --accent-soft: #8a1820;
+    --highlight: #f4d870;
+    --display-font: 'Playfair Display', serif;
+    --body-font: 'Fraunces', serif;
+    --season-glyph: '★';
+  }
+  /* THANKSGIVING */
+  body[data-theme="thanksgiving"] {
+    --bg-deep: #1a0e04; --bg-soft: #2a1808; --surface: #3a220c;
+    --border: #5a3818; --text: #f4e4c4; --text-dim: #c4a878;
+    --accent: #b8542c; --accent-bright: #d96838; --accent-soft: #843818;
+    --highlight: #d4a830;
+    --display-font: 'Fraunces', serif;
+    --body-font: 'Cormorant Garamond', serif;
+    --season-glyph: '🦃';
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg-deep); color: var(--text);
+    font-family: var(--body-font); min-height: 100vh; overflow-x: hidden;
+    transition: background 0.8s ease, color 0.8s ease;
+  }
+
+  /* ATMOSPHERE LAYERS */
+  .atmosphere {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    transition: opacity 0.8s;
+  }
+  .atmosphere::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, var(--accent-soft), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, var(--accent-soft), transparent 60%);
+    opacity: 0.18;
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0.02 0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.25; mix-blend-mode: overlay;
+  }
+
+  /* PARTICLES — leaves, snow, petals, embers */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .particle {
+    position: absolute; top: -40px; opacity: 0;
+    animation: fall linear infinite;
+    font-size: 1.2rem;
+    will-change: transform;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(105vh) translateX(var(--drift, 60px)) rotate(720deg); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 10; max-width: 1200px; margin: 0 auto; padding: 2rem 1.2rem 5rem; }
+
+  /* HEADER */
+  header { text-align: center; margin-bottom: 2rem; }
+  .crest {
+    font-size: 2.4rem; color: var(--accent-bright);
+    text-shadow: 0 0 18px var(--accent); margin-bottom: 0.4rem;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.06); }
+  }
+  h1 {
+    font-family: var(--display-font); font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent), 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  h1 .accent { color: var(--accent-bright); font-style: italic; }
+  .subtitle {
+    font-style: italic; color: var(--text-dim);
+    font-size: 1.05rem; margin-top: 0.3rem; letter-spacing: 0.04em;
+  }
+  .date-bar {
+    margin-top: 1rem; font-family: var(--mono-font);
+    font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .date-bar span { color: var(--accent-bright); }
+
+  /* SEASON SWITCHER */
+  .season-switcher {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center;
+    margin: 1.2rem auto 0; max-width: 800px;
+  }
+  .season-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-dim); padding: 0.45rem 0.75rem;
+    font-family: var(--mono-font); font-size: 0.65rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: all 0.25s;
+  }
+  .season-btn:hover { color: var(--text); border-color: var(--accent); }
+  .season-btn.active {
+    background: var(--accent); color: var(--bg-deep); border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+  }
+  .auto-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    margin-top: 0.8rem; font-family: var(--mono-font); font-size: 0.7rem;
+    color: var(--text-dim); letter-spacing: 0.1em;
+  }
+  .auto-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+  /* TABS */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 0; justify-content: center;
+    margin: 2rem 0 1.5rem; border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    background: none; border: none; color: var(--text-dim);
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.85rem 1.1rem; cursor: pointer; position: relative;
+    transition: color 0.3s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent-bright); }
+  .tab.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 2px; background: var(--accent-bright);
+    box-shadow: 0 0 12px var(--accent-bright);
+  }
+  .panel { display: none; animation: rise 0.5s ease; }
+  .panel.active { display: block; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* CARDS */
+  .card {
+    background: linear-gradient(160deg, var(--surface), var(--bg-soft));
+    border: 1px solid var(--border); border-radius: 2px;
+    padding: 1.5rem 1.5rem; margin-bottom: 1.3rem; position: relative;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3), inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 24px; height: 24px;
+    border-top: 2px solid var(--accent-bright); border-left: 2px solid var(--accent-bright);
+  }
+  .card::after {
+    content: ''; position: absolute; bottom: 0; right: 0; width: 24px; height: 24px;
+    border-bottom: 2px solid var(--accent-bright); border-right: 2px solid var(--accent-bright);
+  }
+  .card h2 {
+    font-family: var(--display-font); font-size: 1.05rem;
+    color: var(--text); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1rem; padding-bottom: 0.55rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card h2 .glyph { color: var(--accent-bright); font-size: 1.2rem; }
+  .card h3 {
+    font-family: var(--display-font); font-size: 0.82rem;
+    color: var(--highlight); letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 1.1rem 0 0.55rem;
+  }
+  p { line-height: 1.55; font-size: 1rem; }
+  .card p + p { margin-top: 0.5rem; }
+
+  /* DAY MODE SELECTOR */
+  .mode-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.55rem; margin-bottom: 1.4rem;
+  }
+  .mode-btn {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text-dim); padding: 0.85rem 0.7rem;
+    font-family: var(--display-font); font-weight: 700;
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: all 0.25s;
+    text-align: center;
+  }
+  .mode-btn:hover { color: var(--text); border-color: var(--accent); }
+  .mode-btn.active {
+    background: var(--accent); color: var(--bg-deep);
+    border-color: var(--accent); box-shadow: 0 0 14px var(--accent);
+  }
+  .mode-desc {
+    font-style: italic; color: var(--text-dim); font-size: 0.95rem;
+    padding: 0.8rem 1rem; background: var(--bg-soft);
+    border-left: 3px solid var(--accent); margin-bottom: 1.2rem;
+  }
+
+  /* SCHEDULE */
+  .schedule { display: flex; flex-direction: column; gap: 0.5rem; }
+  .slot {
+    display: grid; grid-template-columns: 88px 1fr auto;
+    gap: 1rem; align-items: center;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-soft);
+    border-radius: 2px; transition: all 0.2s;
+  }
+  .slot:hover { border-left-color: var(--accent-bright); transform: translateX(2px); }
+  .slot.done { opacity: 0.55; border-left-color: var(--highlight); }
+  .slot.done .slot-task { text-decoration: line-through; color: var(--text-dim); }
+  .slot-time {
+    font-family: var(--mono-font); font-size: 0.8rem; color: var(--accent-bright);
+    letter-spacing: 0.05em; font-weight: 600;
+  }
+  .slot-task { font-size: 0.98rem; }
+  .slot-task small { display: block; color: var(--text-dim); font-size: 0.78rem; font-style: italic; margin-top: 0.15rem; }
+  .slot-check {
+    width: 24px; height: 24px; border: 2px solid var(--border);
+    border-radius: 50%; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-deep); flex-shrink: 0;
+  }
+  .slot-check:hover { border-color: var(--accent-bright); }
+  .slot.done .slot-check {
+    background: var(--highlight); border-color: var(--highlight);
+    color: var(--bg-deep); font-weight: 900;
+  }
+  .slot.done .slot-check::after { content: '✓'; }
+
+  /* HABITS */
+  .habit-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.7rem; margin-top: 0.8rem;
+  }
+  .habit {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 0.9rem; border-radius: 2px; cursor: pointer;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .habit:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .habit.done {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, transparent), var(--bg-soft));
+    border-color: var(--accent-bright);
+  }
+  .habit-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .habit-name {
+    font-family: var(--display-font); font-size: 0.75rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+  }
+  .habit-target { font-size: 0.78rem; color: var(--text-dim); font-style: italic; margin-top: 0.2rem; }
+  .habit-counter {
+    display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem;
+  }
+  .habit-counter button {
+    background: var(--bg-deep); border: 1px solid var(--border);
+    color: var(--text); width: 26px; height: 26px; border-radius: 2px;
+    cursor: pointer; font-family: var(--mono-font); font-weight: 600;
+    transition: all 0.15s;
+  }
+  .habit-counter button:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+  .habit-counter .count {
+    font-family: var(--mono-font); font-size: 0.95rem; color: var(--accent-bright);
+    font-weight: 600; min-width: 36px; text-align: center;
+  }
+
+  /* WEEK STREAK */
+  .streak-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .streak-day {
+    aspect-ratio: 1; background: var(--bg-soft);
+    border: 1px solid var(--border); border-radius: 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--mono-font); font-size: 0.7rem; color: var(--text-dim);
+    transition: all 0.3s;
+  }
+  .streak-day .d-label { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .streak-day .d-num { font-size: 0.95rem; color: var(--text); margin-top: 0.1rem; font-weight: 600; }
+  .streak-day.completed {
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    color: var(--bg-deep); border-color: var(--accent-bright);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .streak-day.completed .d-num { color: var(--bg-deep); }
+  .streak-day.partial {
+    background: color-mix(in srgb, var(--accent) 30%, var(--bg-soft));
+    border-color: var(--accent-soft);
+  }
+  .streak-day.today { border-color: var(--highlight); border-width: 2px; }
+
+  /* STATS */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.7rem; margin-top: 0.8rem;
+  }
+  .stat {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    padding: 1rem; text-align: center; border-radius: 2px;
+  }
+  .stat-num {
+    font-family: var(--display-font); font-size: 2rem; font-weight: 900;
+    color: var(--accent-bright); line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono-font); font-size: 0.7rem; color: var(--text-dim);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4rem;
+  }
+
+  /* WISDOM / LIFE EVENTS */
+  .wisdom {
+    border-left: 3px solid var(--highlight); padding: 0.8rem 1rem;
+    background: color-mix(in srgb, var(--highlight) 8%, var(--bg-soft));
+    font-style: italic; margin: 0.8rem 0;
+  }
+  .wisdom strong { font-style: normal; color: var(--highlight); display: block; margin-bottom: 0.3rem; font-family: var(--display-font); letter-spacing: 0.08em; }
+
+  /* BUTTONS */
+  button.btn {
+    background: var(--accent); color: var(--bg-deep); border: none;
+    padding: 0.7rem 1.3rem; font-family: var(--display-font);
+    font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  button.btn:hover { background: var(--accent-bright); box-shadow: 0 0 16px var(--accent); }
+  button.btn-ghost {
+    background: transparent; border: 1px solid var(--border); color: var(--text);
+  }
+  button.btn-ghost:hover { border-color: var(--accent); color: var(--accent-bright); background: var(--bg-soft); box-shadow: none; }
+
+  /* INPUTS */
+  textarea, input[type="text"], input[type="time"] {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text); padding: 0.6rem 0.8rem;
+    font-family: var(--body-font); font-size: 0.95rem;
+    border-radius: 2px; width: 100%; transition: border 0.2s;
+  }
+  textarea:focus, input:focus { outline: none; border-color: var(--accent-bright); }
+  textarea { resize: vertical; min-height: 80px; }
+  label { display: block; font-family: var(--mono-font); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
+
+  /* MOOD CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .chip {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text); padding: 0.4rem 0.8rem; border-radius: 99px;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.active { background: var(--accent); color: var(--bg-deep); border-color: var(--accent); }
+
+  /* RECOVERY MODE BANNER */
+  .recovery-banner {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--highlight) 25%, var(--bg-soft)), var(--bg-soft));
+    border: 1px solid var(--highlight); border-left: 4px solid var(--highlight);
+    padding: 1rem 1.2rem; margin-bottom: 1.2rem; border-radius: 2px;
+    font-style: italic;
+  }
+  .recovery-banner strong { font-style: normal; color: var(--highlight); display: block; margin-bottom: 0.3rem; font-family: var(--display-font); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; }
+
+  /* FOOTER QUOTE */
+  .footer-quote {
+    text-align: center; margin-top: 3rem; padding: 1.5rem;
+    color: var(--text-dim); font-style: italic; font-size: 0.95rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SCHEDULE PANEL */
+  .gf-week-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem;
+  }
+  .gf-day {
+    aspect-ratio: 1; background: var(--bg-soft);
+    border: 1px solid var(--border); border-radius: 2px;
+    cursor: pointer; padding: 0.4rem 0.2rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--mono-font); font-size: 0.7rem;
+    transition: all 0.2s; text-align: center;
+  }
+  .gf-day:hover { border-color: var(--accent); }
+  .gf-day .gf-name { font-size: 0.6rem; letter-spacing: 0.1em; color: var(--text-dim); }
+  .gf-day .gf-date { font-size: 0.95rem; color: var(--text); margin-top: 0.15rem; font-weight: 600; }
+  .gf-day .gf-status { font-size: 0.6rem; margin-top: 0.2rem; letter-spacing: 0.05em; }
+  .gf-day.working {
+    background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
+    border-color: var(--accent);
+  }
+  .gf-day.working .gf-status { color: var(--accent-bright); }
+  .gf-day.off {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--highlight) 25%, var(--bg-soft)), var(--bg-soft));
+    border-color: var(--highlight);
+  }
+  .gf-day.off .gf-status { color: var(--highlight); }
+  .gf-day.today { box-shadow: 0 0 0 2px var(--accent-bright); }
+
+  .event-types {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.4rem;
+  }
+  .ev-type {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text-dim); padding: 0.6rem 0.5rem;
+    font-family: var(--mono-font); font-size: 0.7rem;
+    letter-spacing: 0.08em; cursor: pointer; border-radius: 2px;
+    text-align: center; transition: all 0.2s;
+  }
+  .ev-type:hover { color: var(--text); border-color: var(--accent); }
+  .ev-type.active {
+    background: var(--accent); color: var(--bg-deep); border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  input[type="date"] {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text); padding: 0.6rem 0.8rem;
+    font-family: var(--mono-font); font-size: 0.9rem;
+    border-radius: 2px; width: 100%; transition: border 0.2s;
+    color-scheme: dark;
+  }
+  input[type="date"]:focus, input[type="time"]:focus { outline: none; border-color: var(--accent-bright); }
+
+  .ev-card {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); padding: 0.85rem 1rem;
+    margin-bottom: 0.55rem; border-radius: 2px;
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
+  }
+  .ev-card.drinking { border-left-color: var(--accent-bright); }
+  .ev-card.travel { border-left-color: var(--highlight); }
+  .ev-card .ev-meta {
+    font-family: var(--mono-font); font-size: 0.72rem;
+    color: var(--accent-bright); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .ev-card .ev-title { font-weight: 600; font-size: 1rem; }
+  .ev-card .ev-desc { color: var(--text-dim); font-size: 0.9rem; font-style: italic; margin-top: 0.2rem; }
+  .ev-card .ev-tags { margin-top: 0.4rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .ev-card .ev-tag {
+    background: var(--bg-deep); border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem; border-radius: 99px;
+    font-size: 0.7rem; color: var(--text-dim); font-family: var(--mono-font);
+  }
+  .ev-card .ev-tag.alert { border-color: var(--accent-bright); color: var(--accent-bright); }
+  .ev-card .ev-del {
+    background: none; border: 1px solid var(--border); color: var(--text-dim);
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ev-card .ev-del:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+
+  .ev-empty {
+    color: var(--text-dim); font-style: italic; text-align: center;
+    padding: 1.5rem 0; font-size: 0.95rem;
+  }
+
+  /* TODAY EVENT BADGES */
+  .today-events {
+    margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .today-event {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-bright);
+    padding: 0.6rem 0.85rem; border-radius: 2px;
+    font-size: 0.92rem;
+  }
+  .today-event .te-time {
+    font-family: var(--mono-font); color: var(--accent-bright);
+    font-size: 0.78rem; letter-spacing: 0.05em; font-weight: 600;
+    margin-right: 0.5rem;
+  }
+
+  /* INSTALL HINT */
+  .install-hint {
+    position: fixed; bottom: 1rem; left: 1rem; right: 1rem;
+    max-width: 500px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 4px; padding: 0.9rem 1rem; z-index: 100;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    font-size: 0.9rem; display: none;
+  }
+  .install-hint.show { display: block; animation: rise 0.4s ease; }
+  .install-hint strong { color: var(--accent-bright); display: block; margin-bottom: 0.3rem; font-family: var(--display-font); letter-spacing: 0.08em; font-size: 0.8rem; text-transform: uppercase; }
+  .install-hint .ih-close {
+    position: absolute; top: 0.4rem; right: 0.6rem;
+    background: none; border: none; color: var(--text-dim);
+    font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .slot { grid-template-columns: 70px 1fr auto; gap: 0.6rem; padding: 0.65rem; }
+    .slot-time { font-size: 0.72rem; }
+    .slot-task { font-size: 0.92rem; }
+    .tab { font-size: 0.68rem; padding: 0.7rem 0.7rem; letter-spacing: 0.1em; }
+    main { padding: 1.2rem 0.8rem 4rem; }
+    .card { padding: 1.1rem 1rem; }
+  }
+</style>
+</head>
+<body data-theme="autumn">
+<div class="atmosphere"></div>
+<div class="grain"></div>
+<div class="particles" id="particles"></div>
+
+<main>
+  <header>
+    <div class="crest" id="crest">☾</div>
+    <h1>The <span class="accent">Almanac</span></h1>
+    <p class="subtitle" id="seasonalSubtitle">A seasonal codex for the daily ritual</p>
+    <div class="date-bar">
+      <span id="dateDay">—</span> · <span id="dateFull">—</span> · <span id="seasonLabel">—</span>
+    </div>
+    <div class="season-switcher" id="seasonSwitcher"></div>
+    <div class="auto-toggle">
+      <input type="checkbox" id="autoSeason" checked />
+      <label for="autoSeason" style="margin:0; cursor:pointer;">Auto-shift with calendar</label>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-panel="today">Today</button>
+    <button class="tab" data-panel="schedule">Schedule</button>
+    <button class="tab" data-panel="habits">Habits</button>
+    <button class="tab" data-panel="week">The Week</button>
+    <button class="tab" data-panel="reflect">Reflect</button>
+    <button class="tab" data-panel="wisdom">The Codex</button>
+  </nav>
+
+  <!-- TODAY -->
+  <section class="panel active" id="panel-today">
+    <div class="card">
+      <h2><span class="glyph">❖</span> Choose Today's Mode</h2>
+      <p style="color: var(--text-dim); margin-bottom: 1rem; font-size: 0.95rem;">Real life isn't uniform. Pick the day you actually have, not the one you wish you had.</p>
+      <div class="mode-row" id="modeRow"></div>
+      <div class="mode-desc" id="modeDesc"></div>
+    </div>
+
+    <div class="card" id="recoveryCard" style="display:none;">
+      <div class="recovery-banner">
+        <strong>Recovery Mode</strong>
+        Last night was a drinking night. No shame, no guilt. Today is about water, food, walking, sleep. The streak doesn't break — recovery counts.
+      </div>
+    </div>
+
+    <div class="card" id="todayEventsCard" style="display:none;">
+      <h2><span class="glyph">⚐</span> Today's Events</h2>
+      <div class="today-events" id="todayEvents"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">☉</span> Today's Schedule</h2>
+      <div class="schedule" id="schedule"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">◈</span> The Four Pillars</h2>
+      <p style="color: var(--text-dim); font-size: 0.92rem;">Tap to track. The targets are deliberately gentle — small wins build the habit, then we raise the bar.</p>
+      <div class="habit-grid" id="habitGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="panel" id="panel-schedule">
+    <div class="card">
+      <h2><span class="glyph">⚭</span> Her Schedule</h2>
+      <p style="color: var(--text-dim); font-size: 0.95rem; margin-bottom: 0.8rem;">Mark the days she's working. The app auto-picks "GF Works" mode for those days and "Together" defaults for her off days.</p>
+      <div id="gfWeekGrid"></div>
+      <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.7rem; font-style: italic;">Tap a day to cycle: <span style="color: var(--accent-bright);">Working</span> → <span style="color: var(--highlight);">Off</span> → <span style="color: var(--text-dim);">Unset</span></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚐</span> Add an Event</h2>
+      <p style="color: var(--text-dim); font-size: 0.95rem; margin-bottom: 0.9rem;">"I'm going out Friday at 8" — punch it in. The app bends the day around it: shifts dinner, queues recovery if drinking, lightens the next morning if it's late.</p>
+      <div style="display: grid; gap: 0.8rem;">
+        <div>
+          <label>What kind?</label>
+          <div class="event-types" id="evType"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;">
+          <div>
+            <label>Date</label>
+            <input type="date" id="evDate"/>
+          </div>
+          <div>
+            <label>Start time</label>
+            <input type="time" id="evTime"/>
+          </div>
+        </div>
+        <div>
+          <label>Description (optional)</label>
+          <input type="text" id="evDesc" placeholder="e.g., Drinks with Mike at the bar"/>
+        </div>
+        <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer; text-transform: none; letter-spacing: normal; font-family: var(--body-font); font-size: 1rem; color: var(--text);">
+            <input type="checkbox" id="evDrinking" style="accent-color: var(--accent); width: 18px; height: 18px;"/>
+            Drinking involved (queues Recovery Mode tomorrow)
+          </label>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button class="btn" id="evAdd">Add Event</button>
+          <button class="btn btn-ghost" id="evClear">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">☰</span> Upcoming Events</h2>
+      <div id="evList"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚙</span> How the Bending Works</h2>
+      <p>The schedule isn't fixed. Events bend it.</p>
+      <div class="wisdom"><strong>Drinking flagged</strong>The next morning auto-loads Recovery Mode. No surprise hangover schedule.</div>
+      <div class="wisdom"><strong>Late event (after 9pm)</strong>Wake-up shifts later, morning workout drops to 5-min, bedtime softens.</div>
+      <div class="wisdom"><strong>Dinner out</strong>Home dinner block is replaced by a "leave by X" reminder; afternoon walk preserved.</div>
+      <div class="wisdom"><strong>Travel day</strong>Switches to Travel mode automatically — two pillars, not four.</div>
+      <div class="wisdom"><strong>Doctor / appointment</strong>Schedule shifts to make room. Day mode is otherwise unchanged.</div>
+      <div class="wisdom"><strong>Habbo expedition</strong>If 2+ hours, marks it as a screen block; adds a stretch reminder before and after.</div>
+      <div class="wisdom"><strong>Her work day</strong>"GF Works" mode auto-selects when you open Today. Override anytime.</div>
+    </div>
+  </section>
+
+  <!-- HABITS -->
+  <section class="panel" id="panel-habits">
+    <div class="card">
+      <h2><span class="glyph">✦</span> The Habit Ladder</h2>
+      <p>You said the obstacle is "all four" — inconsistency, low energy, not knowing where to start, falling off. The fix is the same for all of them: <strong>start absurdly small</strong>. Below is your 8-week ladder. Each rung holds 2 weeks. Don't climb until the rung is automatic.</p>
+      <div id="ladder"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚱</span> Cost Tally</h2>
+      <p style="margin-bottom: 0.8rem;">Everything in this app costs <strong>$0</strong>. Here's the proof:</p>
+      <div id="costTable"></div>
+    </div>
+  </section>
+
+  <!-- WEEK -->
+  <section class="panel" id="panel-week">
+    <div class="card">
+      <h2><span class="glyph">☽</span> Seven-Day Hearth</h2>
+      <p style="color: var(--text-dim); font-size: 0.92rem; margin-bottom: 0.8rem;">Days where all four pillars hit their target glow. Partial days dim. Today is bordered.</p>
+      <div class="streak-grid" id="streakGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⌛</span> Stats</h2>
+      <div class="stat-row" id="statRow"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚖</span> Realistic Weekly Targets</h2>
+      <p>Weekly is honest. Daily is brittle. If you hit these in a week, you're winning — even if Tuesday was a disaster.</p>
+      <div id="weekTargets"></div>
+    </div>
+  </section>
+
+  <!-- REFLECT -->
+  <section class="panel" id="panel-reflect">
+    <div class="card">
+      <h2><span class="glyph">✎</span> Tonight's Reflection</h2>
+      <label>How did the body feel today?</label>
+      <div class="chips" id="bodyChips"></div>
+      <label style="margin-top: 1rem;">How did the mind feel today?</label>
+      <div class="chips" id="mindChips"></div>
+      <label style="margin-top: 1rem;">One sentence on the day</label>
+      <textarea id="reflectionText" placeholder="What worked. What didn't. What's tomorrow's one priority."></textarea>
+      <div style="margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <button class="btn" id="saveReflection">Seal Today</button>
+        <button class="btn btn-ghost" id="exportData">Export Codex</button>
+        <button class="btn btn-ghost" id="resetToday">Reset Today</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚹</span> Past Reflections</h2>
+      <div id="pastReflections"></div>
+    </div>
+  </section>
+
+  <!-- WISDOM -->
+  <section class="panel" id="panel-wisdom">
+    <div class="card">
+      <h2><span class="glyph">✶</span> The Method</h2>
+      <p>This isn't a fitness app. It's a system for <em>not falling off</em>. Three rules govern everything:</p>
+      <h3>1. Two-Minute Doors</h3>
+      <p>Every habit has a two-minute version. "Workout" is too big. "Put on shoes and walk to the mailbox" is a door. Doing the small version on bad days keeps the identity intact: <em>I am someone who moves daily.</em></p>
+      <h3>2. The Streak Doesn't Care About Perfection</h3>
+      <p>Recovery days, sick days, drinking nights — they all count if you do the minimum (water, walk, eat something, sleep). The streak measures showing up, not maxing out.</p>
+      <h3>3. Weekly Beats Daily</h3>
+      <p>Aim for <strong>5/7 days</strong>, not 7/7. A 7/7 target makes one bad day feel like total failure. A 5/7 target gives you slack to be human.</p>
+    </div>
+
+    <div class="card" id="seasonalCard">
+      <h2><span class="glyph" id="seasonalGlyph">☾</span> <span id="seasonalCardTitle">The Autumn Codex</span></h2>
+      <div id="seasonalGuidance"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚜</span> Drinking Nights — The Honest Protocol</h2>
+      <p>Drinking with your girlfriend or out with friends is part of life. Pretending otherwise is how plans collapse. Here's how it fits into the system without breaking it:</p>
+      <h3>Before the Night</h3>
+      <p>Eat a real meal — protein and carbs. Drink 16oz of water. Set tomorrow morning's first move: water bottle on the nightstand, walking shoes by the door.</p>
+      <h3>During</h3>
+      <p>One glass of water between drinks. It's not about purity, it's about future-you not wanting to die.</p>
+      <h3>The Morning After</h3>
+      <p>Tap "Recovery Mode" in Today. The expectation drops to: water, eat, walk 10 minutes, nap if needed, sleep early. <strong>That counts.</strong> The streak doesn't break.</p>
+      <h3>The Lie to Avoid</h3>
+      <p>"I'll start fresh Monday." Mondays are myths. The next meal, the next glass of water, the next walk — that's the restart. There's no reset button. There's only the next small move.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="glyph">⚓</span> When You Fall Off</h2>
+      <p>You will. Everyone does. The difference between people who get healthy and people who don't is not willpower — it's <strong>how fast they restart after falling off</strong>.</p>
+      <div class="wisdom">
+        <strong>The 48-Hour Rule</strong>
+        Miss one day, fine. Miss two days in a row, that's the warning. On day three, do the absolute minimum version of every habit — even if it's pathetic. The point isn't the workout, it's proving to yourself the streak is alive.
+      </div>
+      <div class="wisdom">
+        <strong>The Two-Minute Door, Always Available</strong>
+        Drink one glass of water. Walk to the end of the driveway. Eat one piece of fruit. Go to bed 15 minutes earlier. Any one of these = the day counts.
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-quote" id="footerQuote">
+    "We are what we repeatedly do. Excellence, then, is not an act, but a habit." — Aristotle (paraphrased by Will Durant)
+  </div>
+</main>
+
+<div class="install-hint" id="installHint">
+  <button class="ih-close" id="ihClose">×</button>
+  <strong>Install on iPhone</strong>
+  Tap the Share button in Safari, then "Add to Home Screen." It'll work like a real app — offline, fullscreen, in your dock.
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
